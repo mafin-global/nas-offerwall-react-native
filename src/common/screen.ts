@@ -1,5 +1,5 @@
 import type {NasWallAdInfo} from 'nas-offerwall-sdk-react-native';
-import type {StackScreenProps} from '@react-navigation/stack';
+import type {NativeStackScreenProps} from '@react-navigation/native-stack';
 
 export type RootScreenList = {
   Home: undefined;
@@ -8,4 +8,4 @@ export type RootScreenList = {
   PurchaseItem: undefined;
 };
 
-export type ScreenProps<T extends keyof RootScreenList = any> = StackScreenProps<RootScreenList, T>;
+export type ScreenProps<T extends keyof RootScreenList = any> = NativeStackScreenProps<RootScreenList, T>;

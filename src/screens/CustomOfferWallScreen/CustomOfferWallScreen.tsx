@@ -1,7 +1,6 @@
 import {
   ActivityIndicator,
   AppState,
-  type AppStateStatus,
   FlatList,
   type ListRenderItemInfo,
   StyleSheet,
@@ -110,7 +109,7 @@ export const CustomOfferWallScreen = ({navigation}: Props) => {
   /** 앱 포커스 상태에 따라 광고 목록을 다시 로드 **/
   useEffect(() => {
     let isFocused = true;
-    let appStatus: AppStateStatus = AppState.currentState;
+    let appStatus = AppState.currentState;
     let reloadAdListWhenFocused = false;
 
     const onFocus = () => {
@@ -214,7 +213,7 @@ export const CustomOfferWallScreen = ({navigation}: Props) => {
             <FlatList
               data={visibleAdList}
               renderItem={handleRenderItem}
-              ListHeaderComponent={ListHeaderComponent}
+              ListHeaderComponent={ListHeaderComponent ?? undefined}
               scrollIndicatorInsets={{top: 0.1}}
               contentContainerStyle={{paddingBottom: safeAreaInsets.bottom}}
             />

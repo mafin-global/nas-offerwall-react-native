@@ -1,5 +1,5 @@
-import React, {type CSSProperties} from 'react';
-import {View, type ViewProps} from 'react-native';
+import React from 'react';
+import {View, type ViewProps, type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
   paddingHorizontal?: number;
   paddingVertical?: number;
   absoluteFill?: boolean;
-  backgroundColor?: CSSProperties['backgroundColor'];
+  backgroundColor?: ViewStyle['backgroundColor'];
   safeAreaEdges?: Array<'top' | 'bottom' | 'left' | 'right'>;
 }
 
@@ -34,48 +34,28 @@ export const Container = ({
    * ******************************************************************************************************************/
 
   const style = useMemo<ViewProps['style']>(() => {
-    const newStyle: ViewProps['style'] = {};
-
-    if (absoluteFill) {
-      newStyle.position = 'absolute';
-      newStyle.top = 0;
-      newStyle.left = 0;
-      newStyle.right = 0;
-      newStyle.bottom = 0;
-    } else {
-      newStyle.flex = 1;
-    }
-    if (center) {
-      newStyle.justifyContent = 'center';
-      newStyle.alignItems = 'center';
-    }
-    if (padding !== undefined) {
-      newStyle.padding = padding;
-    }
-    if (paddingHorizontal !== undefined) {
-      newStyle.paddingHorizontal = paddingHorizontal;
-    }
-    if (paddingVertical !== undefined) {
-      newStyle.paddingVertical = paddingVertical;
-    }
-    if (backgroundColor) {
-      newStyle.backgroundColor = backgroundColor;
-    }
-
-    if (safeAreaEdges?.includes('top')) {
-      newStyle.paddingTop = safeAreaInsets.top + (paddingVertical || padding || 0);
-    }
-    if (safeAreaEdges?.includes('bottom')) {
-      newStyle.paddingBottom = safeAreaInsets.bottom + (paddingVertical || padding || 0);
-    }
-    if (safeAreaEdges?.includes('left')) {
-      newStyle.paddingLeft = safeAreaInsets.left + (paddingHorizontal || padding || 0);
-    }
-    if (safeAreaEdges?.includes('right')) {
-      newStyle.paddingRight = safeAreaInsets.right + (paddingHorizontal || padding || 0);
-    }
-
-    return newStyle;
+    return {
+      ...(absoluteFill
+        ? {position: 'absolute', top: 0, left: 0, right: 0, bottom: 0}
+        : {flex: 1}),
+      ...(center ? {justifyContent: 'center', alignItems: 'center'} : {}),
+      padding,
+      paddingHorizontal,
+      paddingVertical,
+      backgroundColor,
+      ...(safeAreaEdges?.includes('top')
+        ? {paddingTop: safeAreaInsets.top + (paddingVertical || padding || 0)}
+        : {}),
+      ...(safeAreaEdges?.includes('bottom')
+        ? {paddingBottom: safeAreaInsets.bottom + (paddingVertical || padding || 0)}
+        : {}),
+      ...(safeAreaEdges?.includes('left')
+        ? {paddingLeft: safeAreaInsets.left + (paddingHorizontal || padding || 0)}
+        : {}),
+      ...(safeAreaEdges?.includes('right')
+        ? {paddingRight: safeAreaInsets.right + (paddingHorizontal || padding || 0)}
+        : {}),
+    };
   }, [
     absoluteFill,
     backgroundColor,

@@ -41,20 +41,21 @@ export const Stack = ({
    * ******************************************************************************************************************/
 
   const style = useMemo<ViewProps['style']>(() => {
-    const newStyle: StyleProp<ViewStyle> = {flexDirection: row ? 'row' : 'column'};
-
-    if (center) newStyle.alignItems = 'center';
-    if (centerJustify) newStyle.justifyContent = 'center';
-    if (spacing) newStyle.gap = spacing;
-    if (fullWidth) newStyle.width = '100%';
-    if (flex !== undefined) newStyle.flex = flex;
-    if (padding !== undefined) newStyle.padding = padding;
-    if (paddingHorizontal !== undefined) newStyle.paddingHorizontal = paddingHorizontal;
-    if (paddingVertical !== undefined) newStyle.paddingVertical = paddingVertical;
-    if (paddingLeft !== undefined) newStyle.paddingLeft = paddingLeft;
-    if (paddingRight !== undefined) newStyle.paddingRight = paddingRight;
-    if (paddingTop !== undefined) newStyle.paddingTop = paddingTop;
-    if (paddingBottom !== undefined) newStyle.paddingBottom = paddingBottom;
+    const newStyle: ViewStyle = {
+      flexDirection: row ? 'row' : 'column',
+      alignItems: center ? 'center' : undefined,
+      justifyContent: centerJustify ? 'center' : undefined,
+      gap: spacing || undefined,
+      width: fullWidth ? '100%' : undefined,
+      flex,
+      padding,
+      paddingHorizontal,
+      paddingVertical,
+      paddingLeft,
+      paddingRight,
+      paddingTop,
+      paddingBottom,
+    };
 
     return [newStyle, initStyle];
   }, [
