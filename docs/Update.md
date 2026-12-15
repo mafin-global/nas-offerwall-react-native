@@ -1,6 +1,10 @@
 # 📝 NAS 오퍼월 React Native SDK 업데이트
 NAS 오퍼월 React Native SDK의 업데이트 정보입니다.
 
+## `v1.0.6`
+  - Android SDK v2.0.9 버전이 적용되었습니다.
+  - 연락처 권한(READ_CONTACTS)을 사용하지 않도록 수정되었습니다.
+
 ## `v1.0.4`
   - Android SDK v2.0.8 버전이 적용되었습니다.
 

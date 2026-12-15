@@ -5063,10 +5063,10 @@ nanoid@^3.3.11:
   resolved "https://registry.yarnpkg.com/nanoid/-/nanoid-3.3.20.tgz#dfd4444d85aa10111ef66ba85ed72e08ba0855d8"
   integrity sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==
 
-nas-offerwall-sdk-react-native@^1.0.4:
-  version "1.0.4"
-  resolved "https://registry.yarnpkg.com/nas-offerwall-sdk-react-native/-/nas-offerwall-sdk-react-native-1.0.4.tgz#f8ef3d8a1c83f69bbc8624e587dc539e0be8bd3b"
-  integrity sha512-MvbBpBtKuP3rlhUt76RxBs8NzigHdDHylzO+rTWavgcVYyHjyhBu9OjQhcQMQdquW8CSGwJyrXNXQR7LzlmVKg==
+nas-offerwall-sdk-react-native@^1.0.6:
+  version "1.0.6"
+  resolved "https://registry.yarnpkg.com/nas-offerwall-sdk-react-native/-/nas-offerwall-sdk-react-native-1.0.6.tgz#f875077c3519dc2007cca40624858deed6f82727"
+  integrity sha512-gkdz/sea6+XjA8j+tnbPh65ik4+UH1KFBWVej0SbBT77AoC5YqE4g8NY1bpFRqNldmkziML0AVrhj4N0uylMpw==
 
 natural-compare@^1.4.0:
   version "1.4.0"
